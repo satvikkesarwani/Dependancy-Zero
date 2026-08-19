@@ -1,0 +1,1 @@
+ALTER TABLE `auditEvents` MODIFY COLUMN `chainHash` varchar(128) NOT NULL DEFAULT '';

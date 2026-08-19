@@ -1,0 +1,1 @@
+ALTER TABLE `packages` ADD `quarantineStatus` enum('CLEAR','QUARANTINED','REVIEW') DEFAULT 'CLEAR' NOT NULL;

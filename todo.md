@@ -1,0 +1,52 @@
+# DependencyZero — Production Build Backlog
+
+- [x] Define shared domain contracts for projects, scans, packages, dependency edges, advisories, findings, evidence, remediation runs, validation gates, approvals, pull requests, and audit events.
+- [x] Define the exact reachability enum: `REACHABLE`, `POTENTIALLY_REACHABLE`, `UNREACHABLE`, and `UNKNOWN`.
+- [x] Define the exact non-skippable remediation gate sequence: candidate proposed → version exists → registry metadata valid → dependency graph resolves → lockfile valid → vulnerability resolved → tests pass → policy satisfied → human approval → verified PR delivery.
+- [x] Create relational tables, indexes, and constraints for project ownership, scan records, dependencies, findings, evidence, remediation runs, approvals, and append-only audit events.
+- [x] Implement immutable audit event insertion and prohibit update or deletion routes for audit records.
+- [x] Seed a realistic Node.js fixture project with direct and transitive dependencies, four reachability outcomes, runtime evidence states, remediation candidates, and a complete audit history.
+- [x] Implement a protected typed API for dashboard metrics, filtered findings, finding detail, SBOM inventory, audit log, and remediation operations.
+- [x] Implement an idempotent repository scan initiation flow using a GitHub URL or fixture ZIP metadata and explicit job status.
+- [x] Implement `package.json` and `package-lock.json` parsing with direct/transitive graph edges and a deterministic path-to-root explanation.
+- [x] Implement advisory correlation with structured reason traces containing package, version, advisory, affected range, fixed versions, and dependency path.
+- [x] Implement reachability verdicts with confidence, method, limitations, and plain-language explanation.
+- [x] Implement an always-visible runtime evidence panel with workload, execution status, observed symbols, and honest limitation labels.
+- [x] Implement guarded remediation proposal creation with strictly structured candidate data and deterministic gate results.
+- [x] Implement human approval actions: approve verified change, reject with reason, and request another candidate.
+- [x] Block all repository-change or verified-PR delivery states until every validation gate passes and explicit human approval is recorded.
+- [x] Implement clickable dashboard metrics that navigate to matching filtered finding or remediation views.
+- [x] Build the explainable dashboard, findings list, finding detail, dependency graph, remediation queue, SBOM inventory, and immutable audit log pages.
+- [x] Build accessible loading, error, empty, confirmation, and limitation states for all major user flows.
+- [x] Create an intentional security-control-center design system and audit it to avoid generic AI-generated UI patterns.
+- [x] Add server unit and contract tests for parsing, correlation, state transitions, immutable audit behavior, idempotency, and gate ordering.
+- [x] Add property-based tests for dependency-path normalization, parser invariants, and remediation-gate state-machine invariants.
+- [x] Add pairwise test design for repository inputs, reachability evidence, gate failures, approval decisions, and delivery outcomes.
+- [x] Add browser tests for the full alert-to-evidence-to-approved-PR demo path, interactive metric routing, and honest tracing limitation behavior.
+- [x] Run variant analysis after each discovered security or logic defect and add regression coverage for every confirmed variant.
+- [x] Verify responsive design at 320px, 768px, 1024px, and 1440px, including keyboard navigation and focus visibility.
+- [x] Create the README, architecture notes, API contract guide, threat model, agent workflow documentation, demo runbook, and known-limitations document.
+- [ ] Prepare a stable deployed demo environment with seed/reset capability and complete the final PPT and demo video.
+- [x] Verify the control center at 320px, 768px, 1024px, and 1440px, plus desktop sidebar focus and Enter navigation.
+- [x] Run cross-page responsive QA for Findings, Finding Detail, Graph, Inventory, Remediations, and Audit at 320px, 768px, 1024px, and 1440px.
+- [x] Expand keyboard regression coverage to mobile navigation and major interaction controls, including filters, ingestion, finding evidence, remediation actions, graph, and audit views.
+- [x] Prepare a checkpointed release candidate and preserve the seeded demo workspace through the non-destructive fixture scan workflow.
+- [ ] User publishes the checkpoint through the in-product Publish control to create the stable hosted demo URL.
+- [ ] Record the demo video by following `docs/DEMO_RUNBOOK.md` against the published demo.
+- [x] Define and implement a deep test matrix with at least 150 distinct deterministic or generated cases across parsing, reachability, remediation gates, audit integrity, API access, and ingestion boundaries.
+- [x] Build fully automated Playwright coverage for every judge-facing route, major interaction, critical error state, and browser-console/network failure.
+- [x] Investigate and fix all confirmed defects found by deep automated testing, then rerun the entire test matrix.
+- [x] Expose bounded, truthful backend intermediary evidence in the frontend for ingestion, advisory correlation, reachability, and remediation decisions.
+- [x] Produce and document a repeatable deep-test report with results, failure triage, and release acceptance criteria.
+- [x] Execute all eligible remediation decision actions in Playwright and assert their persisted decision, workflow state, and audit evidence.
+- [x] Add Playwright coverage for guarded-action rejection and a retryable backend-query failure surface, then rerun the full browser suite.
+- [x] Execute the approved full end-to-end browser hardening plan against the running application, fix any newly confirmed user-facing defect, and revalidate the release gate.
+- [x] Record a polished real-browser demo video covering repository ingestion, evidence interpretation, graph provenance, guarded remediation, and audit verification.
+- [x] Review the recorded workflow footage for accuracy, readability, and visible errors; package the approved video and narration cue sheet for submission.
+- [x] Create a detailed 12-slide minimal white-theme DependencyZero competition PPTX using real product screenshots, verified implementation evidence, and a polished non-generic visual system.
+- [x] Replace the blurred visuals on slides 9 and 10 with crisp, presentation-ready product exhibits and verify the corrected render.
+- [x] Visually inspect re-rendered slides 9 and 10 at presentation scale and adjust image fit or crop if any blur remains.
+- [x] Create, compile, verify, and deliver a strong submission-ready DependencyZero project documentation PDF using Typst.
+- [x] Hand the verified DependencyZero project documentation PDF to the user.
+- [ ] Prepare a Railway-ready package that builds and serves the DependencyZero frontend and backend together without hardcoded secrets.
+- [ ] Validate the Railway production build and create a clean GitHub-ready ZIP archive with deployment instructions.

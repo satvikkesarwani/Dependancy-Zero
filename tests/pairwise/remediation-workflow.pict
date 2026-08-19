@@ -1,0 +1,18 @@
+# DependencyZero remediation decision coverage model
+Reachability: REACHABLE, POTENTIALLY_REACHABLE, UNREACHABLE, UNKNOWN
+RuntimeEvidence: OBSERVED, NOT_OBSERVED, NOT_AVAILABLE, FAILED
+CandidateVersion: EXISTS, MISSING
+GraphResolution: RESOLVES, CONFLICTS
+Lockfile: VALID, INVALID
+VulnerabilityState: RESOLVED, AFFECTED
+Tests: PASS, FAIL
+Policy: PASS, FAIL
+HumanDecision: APPROVE, REJECT, REQUEST_ANOTHER_CANDIDATE
+
+# A verified PR is only valid on a fully successful deterministic path with approval.
+IF [CandidateVersion] = "MISSING" THEN [HumanDecision] <> "APPROVE";
+IF [GraphResolution] = "CONFLICTS" THEN [HumanDecision] <> "APPROVE";
+IF [Lockfile] = "INVALID" THEN [HumanDecision] <> "APPROVE";
+IF [VulnerabilityState] = "AFFECTED" THEN [HumanDecision] <> "APPROVE";
+IF [Tests] = "FAIL" THEN [HumanDecision] <> "APPROVE";
+IF [Policy] = "FAIL" THEN [HumanDecision] <> "APPROVE";

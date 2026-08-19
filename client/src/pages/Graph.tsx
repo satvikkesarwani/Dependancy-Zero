@@ -1,0 +1,14 @@
+import { AppShell } from "@/components/dependencyzero/AppShell";
+import { StatePill } from "@/components/dependencyzero/StatusPill";
+import { trpc } from "@/lib/trpc";
+import { GitBranch, Network, Route as RouteIcon } from "lucide-react";
+
+export default function Graph() {
+  const params = new URLSearchParams(window.location.search);
+  const parsedProjectId = Number(params.get("projectId"));
+  const projectId = Number.isInteger(parsedProjectId) && parsedProjectId > 0 ? parsedProjectId : undefined;
+  const graph = trpc.dependencyZero.graph.useQuery({ projectId }, { refetchOnWindowFocus: false });
+  const data = graph.data as any;
+  const nodeById = new Map<number, any>((data?.nodes ?? []).map((node: any) => [node.id, node]));
+  return <AppShell><section className="dz-page-heading dz-heading-compact"><div><p className="dz-eyebrow">Graph provenance</p><h1>Every package has a path.</h1><p>Direct and transitive edges are retained with a path-to-root explanation. This view shows graph evidence, not code reachability.</p></div><div className="dz-lock-note"><Network size={17} />{data?.nodes?.length ?? 0} package nodes</div></section><section className="dz-ingestion-note"><strong>Scope boundary</strong><span>A dependency path establishes provenance. It does not by itself prove that an affected symbol is reachable at runtime.</span></section>{graph.isLoading ? <div className="dz-empty">Loading dependency graph…</div> : graph.isError ? <section className="dz-error-state"><h2>Graph evidence could not be loaded</h2><p>{graph.error.message}</p></section> : <><section className="dz-graph-canvas" aria-label="Dependency graph"><div className="dz-graph-root"><GitBranch size={17} /><strong>{data.project.name}</strong><span>repository root</span></div><div className="dz-graph-edges">{data.edges.map((edge: any) => { const parent: any = edge.fromPackageId ? nodeById.get(edge.fromPackageId) : null; const child: any = nodeById.get(edge.toPackageId); return <article className="dz-graph-edge" key={edge.id}><div className="dz-graph-node">{parent ? <><strong>{parent.name}</strong><span>{parent.version}</span></> : <><strong>{data.project.name}</strong><span>root</span></>}</div><div className="dz-edge-line"><span>→</span></div><div className="dz-graph-node dz-graph-child"><strong>{child?.name}</strong><span>{child?.version}</span><StatePill state={child?.quarantineStatus} /></div></article>; })}</div></section><section className="dz-panel dz-path-ledger"><div className="dz-panel-header"><div><p className="dz-eyebrow">Path ledger</p><h2>Path-to-root evidence</h2></div><RouteIcon size={20} /></div>{data.edges.map((edge: any) => { const child: any = nodeById.get(edge.toPackageId); return <div className="dz-path-row" key={`path-${edge.id}`}><span>{edge.isDirect ? "DIRECT" : `DEPTH ${edge.depth}`}</span><strong>{child?.name}@{child?.version}</strong><code>{edge.pathToRoot}</code></div>; })}</section></>}</AppShell>;
+}
